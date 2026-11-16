@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sul Expedition">
 <meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="manifest.json">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230d1117' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpolygon points='50,10 56,44 50,40' fill='%23ef4444'/%3E%3Cpolygon points='50,10 44,44 50,40' fill='%23b91c1c'/%3E%3Cpolygon points='50,90 56,56 50,60' fill='%23e2e8f0'/%3E%3Cpolygon points='50,90 44,56 50,60' fill='%2394a3b8'/%3E%3Cpolygon points='90,50 56,56 60,50' fill='%23e2e8f0'/%3E%3Cpolygon points='90,50 56,44 60,50' fill='%2394a3b8'/%3E%3Cpolygon points='10,50 44,56 40,50' fill='%23e2e8f0'/%3E%3Cpolygon points='10,50 44,44 40,50' fill='%2394a3b8'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f59e0b'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230d1117' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpolygon points='50,10 56,44 50,40' fill='%23ef4444'/%3E%3Cpolygon points='50,10 44,44 50,40' fill='%23b91c1c'/%3E%3Cpolygon points='50,90 56,56 50,60' fill='%23e2e8f0'/%3E%3Cpolygon points='50,90 44,56 50,60' fill='%2394a3b8'/%3E%3Cpolygon points='90,50 56,56 60,50' fill='%23e2e8f0'/%3E%3Cpolygon points='90,50 56,44 60,50' fill='%2394a3b8'/%3E%3Cpolygon points='10,50 44,56 40,50' fill='%23e2e8f0'/%3E%3Cpolygon points='10,50 44,44 40,50' fill='%2394a3b8'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f59e0b'/%3E%3C/svg%3E">
@@ -300,6 +301,16 @@ header{height:54px;background:#000000;display:flex;align-items:center;justify-co
 <script>
 const PLACES = window.PLACES;
 const REVIEWS_DB = window.REVIEWS_DB;
+
+// Registro do Service Worker para suporte offline e PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(
+      reg => console.log('PWA ServiceWorker registrado com sucesso:', reg.scope),
+      err => console.log('PWA ServiceWorker falha:', err)
+    );
+  });
+}
 let currentPlace = null;
 const now = new Date();
 
