@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sul-expedition-v2';
+const CACHE_NAME = 'sul-expedition-v3';
 const ASSETS = [
   './',
   './index.html',
